@@ -1,0 +1,185 @@
+/* --- Reseteo y Estilos Globales (SIN CAMBIOS) --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth; /* Para que el scroll del botón sea suave */
+}
+
+:root {
+    --primary-color: #2575fc;
+    --secondary-color: #6a11cb;
+    --dark-color: #333;
+    --light-color: #f8f9fa;
+    --white-color: #fff;
+    --gray-text: #666;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    color: var(--dark-color);
+    line-height: 1.6;
+    background-color: var(--white-color);
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 30px;
+}
+
+/* --- Estilos de Botones (SIN CAMBIOS) --- */
+.btn {
+    display: inline-block;
+    padding: 12px 28px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+.btn-primary { background-color: var(--primary-color); color: var(--white-color); }
+.btn-primary:hover { background-color: #1a5cbf; transform: translateY(-3px); }
+.btn-secondary { background-color: transparent; color: var(--primary-color); border: 2px solid var(--primary-color); }
+.btn-secondary:hover { background-color: var(--primary-color); color: var(--white-color); }
+
+/* --- Header (SIN CAMBIOS) --- */
+.header {
+    background-color: var(--white-color);
+    padding: 15px 0;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+.header .container { display: flex; justify-content: space-between; align-items: center; }
+.logo { font-size: 1.5rem; font-weight: 700; color: var(--dark-color); text-decoration: none; }
+.main-nav ul { list-style: none; display: flex; }
+.main-nav ul li { margin-left: 30px; }
+.main-nav ul li a { text-decoration: none; color: var(--gray-text); font-weight: 600; transition: color 0.3s ease; }
+.main-nav ul li a:hover { color: var(--primary-color); }
+
+/* --- Hero Section (AJUSTE MÍNIMO) --- */
+.hero-section {
+    padding-top: 180px;
+    padding-bottom: 100px;
+    background-color: var(--light-color);
+}
+.hero-section .container { display: flex; align-items: center; justify-content: space-between; }
+.hero-content { max-width: 50%; animation: slideInFromLeft 1s ease-out; }
+.hero-content h1 {
+    font-size: 3rem;
+    line-height: 1.2;
+    margin-bottom: 20px;
+    min-height: 115px; /* Altura mínima para evitar saltos de contenido con el texto que se escribe */
+}
+.hero-content p { font-size: 1.1rem; color: var(--gray-text); margin-bottom: 30px; }
+
+
+/* --- ===== MODIFICACIÓN CLAVE AQUÍ ===== --- */
+.hero-image {
+    max-width: 45%;
+    animation: fadeIn 1.2s ease-in-out;
+    /* Usamos clip-path para crear una forma de polígono en diagonal */
+    clip-path: polygon(25% 0%, 100% 0%, 75% 100%, 0% 100%);
+    transition: transform 0.4s ease, clip-path 0.4s ease; /* Añadimos clip-path a la transición */
+}
+
+.hero-image img {
+    width: 100%;
+    height: auto;
+    display: block; /* Importante para que clip-path funcione bien */
+}
+
+/* Efecto al pasar el cursor para hacerlo más dinámico */
+.hero-image:hover {
+    transform: scale(1.05); /* La imagen se agranda un poco */
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0% 100%); /* La imagen recupera su forma rectangular */
+}
+/* --- ================================== --- */
+
+
+/* --- Features Section (SIN CAMBIOS) --- */
+.features-section { padding: 80px 0; text-align: center; }
+.features-section h2 { font-size: 2.5rem; margin-bottom: 50px; }
+.features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+.feature-card { background-color: var(--white-color); padding: 40px; border-radius: 10px; box-shadow: 0 10px 20px rgba(0,0,0,0.07); transition: transform 0.3s ease, box-shadow 0.3s ease; }
+.feature-card:hover { transform: translateY(-10px); box-shadow: 0 15px 30px rgba(0,0,0,0.1); }
+.icon-container { font-size: 3rem; margin-bottom: 20px; }
+.feature-card h3 { font-size: 1.5rem; margin-bottom: 10px; }
+
+/* --- Testimonials & CTA Sections (SIN CAMBIOS) --- */
+.testimonials-section { padding: 80px 0; background: linear-gradient(135deg, var(--secondary-color), var(--primary-color)); color: var(--white-color); text-align: center; }
+.testimonials-section h2 { font-size: 2.5rem; margin-bottom: 40px; }
+.testimonial-card { max-width: 700px; margin: 0 auto; background: rgba(255, 255, 255, 0.1); padding: 40px; border-radius: 10px; }
+.quote { font-size: 1.3rem; font-style: italic; margin-bottom: 20px; }
+cite { font-weight: 600; }
+.cta-section { padding: 80px 0; text-align: center; background-color: var(--light-color); }
+.cta-section h2 { font-size: 2.5rem; margin-bottom: 15px; }
+.cta-section p { font-size: 1.1rem; color: var(--gray-text); margin-bottom: 30px; }
+
+/* --- Footer (SIN CAMBIOS) --- */
+.footer { background-color: var(--dark-color); color: var(--light-color); text-align: center; padding: 20px 0; }
+
+/* --- ESTILOS PARA ANIMACIÓN REVEAL-ON-SCROLL (SIN CAMBIOS) --- */
+.reveal {
+    position: relative;
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all 1s ease;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* --- ESTILOS PARA EL BOTÓN SCROLL-UP (SIN CAMBIOS) --- */
+.scroll-up-btn {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 50px;
+    height: 50px;
+    background-color: var(--primary-color);
+    color: var(--white-color);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.5rem;
+    text-decoration: none;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    opacity: 0; /* Oculto por defecto */
+    pointer-events: none; /* No se puede clickear si está oculto */
+    transition: all 0.4s ease;
+}
+
+.scroll-up-btn.show {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.scroll-up-btn:hover {
+    background-color: var(--secondary-color);
+    transform: scale(1.1);
+}
+
+/* --- Animaciones (SIN CAMBIOS) --- */
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideInFromLeft { from { transform: translateX(-50px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+
+/* --- Responsividad (AJUSTE EN HERO-IMAGE) --- */
+@media (max-width: 768px) {
+    .hero-section .container { flex-direction: column; text-align: center; }
+    .hero-content, .hero-image { max-width: 100%; }
+    .hero-image {
+        margin-top: 40px;
+        clip-path: none; /* Quitamos la forma diagonal en móviles para que se vea completa */
+    }
+    .hero-content h1 { font-size: 2.5rem; min-height: auto; }
+    .main-nav { display: none; }
+}

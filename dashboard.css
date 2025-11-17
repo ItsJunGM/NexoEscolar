@@ -1,0 +1,278 @@
+/* ---
+* DASHBOARD.CSS (VERSIÓN "SIMPLE Y ELEGANTE")
+* Fondo limpio, tarjetas sólidas y correcciones.
+--- */
+
+/* ===== 1. FONDO LIMPIO Y SIMPLE ===== */
+body {
+    /* Volvemos al fondo claro que teníamos */
+    background-color: var(--light-color);
+    min-height: 100vh; 
+}
+
+.dashboard-main {
+    padding-top: 100px; 
+    padding-bottom: 50px;
+}
+
+/* ===== TARJETAS SÓLIDAS (NO MÁS GLASSMORPHISM) ===== */
+.welcome-section,
+.features-section,
+.units-section,
+.tutors-section {
+    /* Fondo blanco sólido */
+    background-color: var(--white-color);
+    
+    border-radius: 20px; /* Bordes más suaves */
+    /* Mantenemos la sombra */
+    box-shadow: 0 15px 35px rgba(0,0,0,0.07); 
+    max-width: 1100px;
+    margin: 0 auto 30px auto; 
+    overflow: hidden;
+}
+
+/* --- HEADER SÓLIDO --- */
+.header {
+    /* Header blanco sólido */
+    background-color: var(--white-color);
+    border-bottom: 1px solid #eee;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05); 
+}
+
+.main-nav ul li a.active-link { color: var(--primary-color); font-weight: 700; }
+.user-profile { position: relative; display: flex; align-items: center; cursor: pointer; }
+.user-avatar { font-size: 1.8rem; margin-right: 12px; color: var(--primary-color); transition: color 0.3s ease; }
+.user-profile:hover .user-avatar { color: var(--secondary-color); }
+.user-name { font-weight: 600; color: var(--dark-color); }
+.user-dropdown { display: none; position: absolute; top: 100%; right: 0; margin-top: 10px; background-color: var(--white-color); border-radius: 10px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); list-style: none; padding: 10px 0; min-width: 200px; z-index: 1001; overflow: hidden; animation: fadeIn 0.2s ease-out; }
+.user-profile:hover .user-dropdown { display: block; }
+.user-dropdown li a { display: block; padding: 12px 20px; text-decoration: none; color: var(--gray-text); font-weight: 500; transition: all 0.2s ease; display: flex; align-items: center; gap: 12px; }
+.user-dropdown li a i { width: 16px; text-align: center; color: var(--gray-text); transition: color 0.2s ease; }
+.user-dropdown li a:hover { background-color: var(--light-color); color: var(--primary-color); }
+.user-dropdown li a:hover i { color: var(--primary-color); }
+
+/* --- Sección de Bienvenida (Ajuste de Padding) --- */
+.welcome-section { 
+    padding: 40px; 
+    text-align: center; 
+    animation: fadeIn 1s ease; 
+}
+.welcome-section h1 { font-size: 2.8rem; margin-bottom: 15px; }
+.welcome-section p { font-size: 1.1rem; color: var(--gray-text); max-width: 600px; margin: 0 auto; }
+
+/* --- Sección de Materias (Ajuste de Padding) --- */
+.features-section {
+    padding: 60px 40px; 
+}
+/* Tarjetas de materias sólidas */
+.feature-card {
+    /* Volvemos a los estilos de tarjeta anidada */
+    background-color: var(--white-color);
+    border: 1px solid #eee;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.07);
+    border-radius: 10px;
+}
+.progress-container { 
+    width: 100%; 
+    /* Fondo de barra de progreso sólido */
+    background-color: #e9ecef; 
+    border-radius: 50px; 
+    height: 12px; 
+    margin-top: 25px; 
+    overflow: hidden; 
+}
+.progress-bar { height: 100%; border-radius: 50px; transition: width 0.5s ease-out; }
+
+/* ===== 2. TEXTO DE PROGRESO CENTRADO ===== */
+.progress-text { 
+    display: block; 
+    font-size: 0.85rem; 
+    font-weight: 600; 
+    color: var(--gray-text); 
+    margin-top: 8px; 
+    /* De 'right' a 'center' */
+    text-align: center; 
+}
+.feature-card .icon-container { font-size: 3rem; margin-bottom: 20px; transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+.feature-card:hover .icon-container { transform: scale(1.15) rotate(-10deg); }
+.feature-card .btn.disabled { background: #ccc; color: #777; pointer-events: none; opacity: 0.7; }
+/* (Paletas de colores sin cambios) */
+.subject-math .icon-container { color: var(--primary-color); }
+.subject-math .progress-bar { background: linear-gradient(90deg, var(--secondary-color), var(--primary-color)); }
+.subject-math .btn-primary:hover { background-color: #1a5cbf; } 
+.subject-science .icon-container { color: #28a745; }
+.subject-science .progress-bar { background: linear-gradient(90deg, #218838, #28a745); }
+.subject-science .btn-primary { background-color: #28a745; border-color: #28a745; }
+.subject-science .btn-primary:hover { background-color: #218838; border-color: #218838; }
+.subject-history .icon-container { color: #fd7e14; }
+.subject-history .progress-bar { background: linear-gradient(90deg, #e65c00, #fd7e14); }
+.subject-history .btn-primary { background-color: #fd7e14; border-color: #fd7e14; }
+.subject-history .btn-primary:hover { background-color: #e65c00; border-color: #e65c00; }
+
+/* --- Sección de Unidades (Ajuste de Padding y Ocultado) --- */
+.units-section { 
+    padding: 60px 40px; 
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.units-section.hidden { 
+    max-height: 0; 
+    opacity: 0; 
+    padding-top: 0; 
+    padding-bottom: 0; 
+    margin-top: 0;
+    margin-bottom: 0;
+    box-shadow: none;
+    border: none;
+    background: transparent; /* Oculto es transparente */
+}
+.units-section.visible { max-height: 2000px; opacity: 1; }
+.units-section h2 { text-align: center; font-size: 2.5rem; margin-bottom: 10px; }
+.units-section .subtitle { text-align: center; font-size: 1.1rem; color: var(--gray-text); margin-bottom: 50px; }
+/* (Estilos de .unit-card, etc. sin cambios) */
+.units-list { display: flex; flex-direction: column; gap: 20px; max-width: 800px; margin: 0 auto; }
+.unit-card { background-color: var(--white-color); padding: 20px 25px; border-radius: 12px; box-shadow: 0 10px 20px rgba(0,0,0,0.05); transition: transform 0.3s ease, box-shadow 0.3s ease; display: flex; align-items: center; gap: 20px; border: 1px solid #eee; }
+.unit-card:hover { transform: translateY(-5px); box-shadow: 0 15px 30px rgba(0,0,0,0.08); }
+.unit-status { width: 30px; height: 30px; border: 3px solid #ddd; border-radius: 50%; flex-shrink: 0; transition: all 0.3s ease; display: flex; align-items: center; justify-content: center; font-size: 0.9rem; color: #ddd; }
+.unit-content { flex-grow: 1; }
+.unit-number { font-size: 0.8rem; font-weight: 600; color: var(--gray-text); text-transform: uppercase; letter-spacing: 0.5px; }
+.unit-title { font-size: 1.25rem; font-weight: 600; color: var(--dark-color); margin: 2px 0 0 0; }
+.btn-unit-start { display: inline-block; padding: 10px 20px; border-radius: 50px; text-decoration: none; font-weight: 600; transition: all 0.3s ease; background-color: var(--primary-color); color: var(--white-color); flex-shrink: 0; }
+.btn-unit-start:hover { background-color: #1a5cbf; transform: scale(1.05); }
+.unit-card.unit-completed { background-color: #f8f9fa; opacity: 0.8; }
+.unit-card.unit-completed .unit-status { border-color: #28a745; background-color: #28a745; color: var(--white-color); }
+.unit-card.unit-completed .unit-title { text-decoration: line-through; color: var(--gray-text); }
+.unit-card.unit-completed .btn-unit-start { background-color: var(--gray-text); color: var(--white-color); }
+.unit-card.unit-completed .btn-unit-start:hover { background-color: var(--dark-color); }
+
+
+/* ===== SECCIÓN DE TUTORES (SÓLIDA) ===== */
+.tutors-section {
+    padding: 60px 40px;
+}
+.tutors-section h2 { text-align: center; font-size: 2.5rem; margin-bottom: 10px; }
+.tutors-section .subtitle { text-align: center; font-size: 1.1rem; color: var(--gray-text); margin-bottom: 50px; }
+.tutor-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+}
+.tutor-card {
+    /* Tarjeta sólida */
+    background-color: var(--white-color);
+    border: 1px solid #eee;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.07);
+    border-radius: 10px;
+    padding: 30px 25px;
+    text-align: center;
+    transition: all 0.4s ease; /* Transición más larga */
+    position: relative;
+    overflow: hidden; /* ¡Importante para el botón deslizante! */
+}
+.tutor-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+}
+.tutor-avatar {
+    font-size: 3.5rem;
+    color: var(--primary-color);
+    margin-bottom: 15px;
+    line-height: 1;
+    transition: all 0.3s ease;
+}
+.tutor-card:hover .tutor-avatar {
+    transform: scale(1.1);
+    color: var(--secondary-color);
+}
+.tutor-card h3 {
+    font-size: 1.4rem;
+    margin-bottom: 5px;
+    color: var(--dark-color);
+}
+
+/* --- ESTILOS NUEVOS (BOTÓN SIEMPRE VISIBLE) --- */
+.tutor-card .btn {
+    position: relative; /* Ya no es 'absolute' */
+    bottom: auto;
+    left: auto;
+    transform: none;
+    width: 100%; /* Ocupa todo el ancho */
+    margin-top: 20px; /* Espacio desde la especialidad */
+    transition: all 0.3s ease; /* Mantenemos la transición de color */
+}
+
+/* El botón deshabilitado (gris) */
+.tutor-card .btn.disabled {
+    background: #e9ecef;
+    color: #999;
+    border-color: #e9ecef;
+    cursor: not-allowed;
+}
+
+.tutor-specialty {
+    font-size: 0.9rem;
+    color: var(--gray-text);
+    margin-bottom: 20px; /* Espacio normal */
+    min-height: 40px; 
+}
+/* --- FIN DE ESTILOS NUEVOS --- */
+
+
+.tutor-status {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 50px;
+}
+.tutor-status.online {
+    background-color: #e9f7ef; 
+    color: #28a745; 
+    /* (Animación de pulso sin cambios) */
+    animation: Pulse 2s infinite; 
+}
+.tutor-status.offline {
+    background-color: #f8f9fa; 
+    color: #6c757d; 
+}
+
+/* (Keyframes de pulso sin cambios) */
+@keyframes Pulse {
+    0% { box-shadow: 0 0 0 0 rgba(40, 167, 69, 0.5); }
+    70% { box-shadow: 0 0 0 10px rgba(40, 167, 69, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(40, 167, 69, 0); }
+}
+
+/* --- Responsividad (Ajustes Menores) --- */
+@media (max-width: 768px) {
+    /* El header ya es blanco, así que no hay cambios de media query */
+    .dashboard-main { padding-top: 80px; }
+    .welcome-section, .features-section, .units-section, .tutors-section {
+        padding: 40px 25px; 
+        /* Ya no se necesita backdrop-filter */
+    }
+    .user-name { display: none; }
+    .user-profile { margin-right: 20px; }
+    .unit-card { flex-direction: column; align-items: flex-start; gap: 15px; }
+    .btn-unit-start { align-self: flex-start; }
+
+    /* (Botón de tutor en móvil sin cambios) */
+    .tutor-card .btn {
+        position: relative;
+        bottom: 0;
+        left: 0;
+        transform: none;
+        width: 100%;
+        margin-top: 15px;
+    }
+    .tutor-card:hover .btn {
+        bottom: 0;
+    }
+    .tutor-specialty {
+        margin-bottom: 20px; /* Aseguramos el margen en móvil */
+    }
+    .tutor-card:hover .tutor-specialty {
+        margin-bottom: 20px;
+    }
+}
