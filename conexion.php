@@ -12,7 +12,7 @@
 $host = 'localhost';    // O la IP de tu servidor de BD (ej. 127.0.0.1)
 $db   = 'NexoEscolarDB'; // El nombre de la base de datos que creaste
 $user = 'root';         // Tu usuario de MySQL
-$pass = 'Jun2003';             // Tu contraseña de MySQL (a menudo vacía en XAMPP/WAMP)
+$pass = '';             // Tu contraseña de MySQL (a menudo vacía en XAMPP/WAMP)
 $charset = 'utf8mb4';   // El set de caracteres (utf8mb4 es el estándar moderno)
 
 // --- Configuración de PDO ---

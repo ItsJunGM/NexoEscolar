@@ -45,13 +45,14 @@ try {
     $materias = $stmtMaterias->fetchAll();
 
 
-    // 2. OBTENER UNIDADES DE MATEMÁTICAS (para el ejemplo)
-    // Asumimos que Matemáticas es id_materia = 1
-    // Usamos LEFT JOIN para saber cuáles están completadas (id_progreso no será NULL)
     $stmtUnidades = $pdo->prepare("
         SELECT 
             u.*, 
-            pu.id_progreso 
+            pu.id_progreso,
+            -- Subconsulta: Busca la primera lección de esta unidad (orden 1)
+            (SELECT id_leccion FROM Lecciones 
+             WHERE id_unidad = u.id_unidad 
+             ORDER BY orden ASC LIMIT 1) AS id_primera_leccion
         FROM Unidades u
         LEFT JOIN Progreso_Unidad pu ON u.id_unidad = pu.id_unidad AND pu.id_estudiante = ?
         WHERE u.id_materia = 1
@@ -214,7 +215,11 @@ try {
                                 <span class="unit-number">Unidad <?php echo $unidad['numero_unidad']; ?></span>
                                 <h3 class="unit-title"><?php echo htmlspecialchars($unidad['titulo']); ?></h3>
                             </div>
-                            <a href="#" class="btn-unit-start"><?php echo $textoBoton; ?></a>
+                            <?php
+                            // Si existe una lección, ponemos su link. Si no (unidad vacía), ponemos #
+                            $linkLeccion = $unidad['id_primera_leccion'] ? 'leccion.php?id_leccion=' . $unidad['id_primera_leccion'] : '#';
+                            ?>
+                            <a href="<?php echo $linkLeccion; ?>" class="btn-unit-start"><?php echo $textoBoton; ?></a>
                         </div>
 
                     <?php endforeach; ?>
