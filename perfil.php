@@ -10,7 +10,18 @@ require_once 'conexion.php';
 
 // --- 2. VARIABLES DE SESIÓN Y MENSAJES ---
 $id_usuario = $_SESSION['id_usuario'];
-$nombre_usuario = $_SESSION['nombre']; // Lo usamos para la cabecera
+$nombre_usuario = $_SESSION['nombre'];
+$rol_usuario = $_SESSION['rol'] ?? 'estudiante'; // Obtenemos el rol (por defecto estudiante)
+
+// --- 2.1 LÓGICA DE NAVEGACIÓN SEGÚN ROL ---
+// Definimos a dónde debe ir el logo según quien sea el usuario
+$dashboard_link = 'dashboard.php'; // Por defecto (Estudiante)
+
+if ($rol_usuario === 'tutor') {
+    $dashboard_link = 'dashboard_tutor.php';
+} elseif ($rol_usuario === 'admin') {
+    $dashboard_link = 'admin_tutores.php';
+}
 
 // Variables para mostrar mensajes de éxito o error
 $profile_message = '';
@@ -107,6 +118,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             $file = $_FILES['avatar_image'];
             $target_dir = 'uploads/avatars/'; // <- La carpeta que creamos
             
+            // Crear carpeta si no existe
+            if (!file_exists($target_dir)) {
+                mkdir($target_dir, 0777, true);
+            }
+
             // Validaciones
             // 1. Tamaño (ej. 2MB máximo)
             if ($file['size'] > 2000000) {
@@ -124,9 +140,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     $avatar_message_type = 'error';
                 } else {
                     
-                    // 3. Crear nombre de archivo único (usamos el ID de usuario)
+                    // 3. Crear nombre de archivo único (usamos el ID de usuario + timestamp para evitar caché)
                     $extension = ($image_info[2] == IMAGETYPE_JPEG) ? 'jpg' : 'png';
-                    $new_filename = $id_usuario . '.' . $extension;
+                    $new_filename = $id_usuario . '_' . time() . '.' . $extension;
                     $target_file = $target_dir . $new_filename;
 
                     // 4. Mover el archivo
@@ -163,7 +179,9 @@ try {
     $stmt->execute([$id_usuario]);
     $usuario = $stmt->fetch();
     // Sincronizar sesión por si acaso (si el avatar se subió en otro lado, etc.)
-    $_SESSION['avatar_path'] = $usuario['avatar_path'];
+    if($usuario['avatar_path']) {
+        $_SESSION['avatar_path'] = $usuario['avatar_path'];
+    }
 
 } catch (PDOException $e) {
     die("Error al cargar los datos del usuario: " . $e->getMessage());
@@ -276,14 +294,22 @@ try {
 
     <header class="header">
         <div class="container">
-            <a href="dashboard.php" class="logo">Nexo Escolar</a>
+            <a href="<?php echo $dashboard_link; ?>" class="logo">Nexo Escolar</a>
+            
             <nav class="main-nav">
                 <ul>
-                    <li><a href="dashboard.php#materias">Mis Materias</a></li>
-                    <li><a href="dashboard.php#tutores">Tutores</a></li>
-                    <li><a href="#">Mi Progreso</a></li>
+                    <?php if ($rol_usuario == 'tutor'): ?>
+                        <li><a href="dashboard_tutor.php">Mis Chats</a></li>
+                    <?php elseif ($rol_usuario == 'admin'): ?>
+                        <li><a href="admin_tutores.php">Gestionar Tutores</a></li>
+                    <?php else: ?>
+                        <li><a href="dashboard.php#materias">Mis Materias</a></li>
+                        <li><a href="dashboard.php#tutores">Tutores</a></li>
+                        <li><a href="#">Mi Progreso</a></li>
+                    <?php endif; ?>
                 </ul>
             </nav>
+
             <div class="user-profile">
                 
                 <span class="user-avatar">
@@ -308,7 +334,7 @@ try {
         <section class="welcome-section">
             <div class="container">
                 <h1 class="reveal">Mi Perfil</h1>
-                <p class="reveal">Actualiza tu información personal y gestiona tu contraseña.</p>
+                <p class="reveal">Gestiona tu cuenta de <?php echo ucfirst($rol_usuario); ?>.</p>
             </div>
         </section>
 

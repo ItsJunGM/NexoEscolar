@@ -276,3 +276,33 @@ body {
         margin-bottom: 20px;
     }
 }
+
+/* --- ESTILOS DE LA BARRA DE PROGRESO --- */
+
+.progress-container {
+    width: 100%;
+    height: 12px;              /* Altura de la barra gris de fondo */
+    background-color: #e9ecef; /* Gris claro (fondo vacío) */
+    border-radius: 10px;       /* Bordes redondeados */
+    margin: 15px 0 8px 0;      /* Espacio arriba y abajo */
+    overflow: hidden;          /* Para que el relleno no se salga de las curvas */
+    box-shadow: inset 0 1px 3px rgba(0,0,0,0.1); /* Sombra interna sutil */
+}
+
+.progress-bar {
+    height: 100%;              /* Llenar toda la altura del contenedor */
+    background: linear-gradient(90deg, #4facfe 0%, #00f2fe 100%); /* Degradado Azul Cían */
+    border-radius: 10px;
+    width: 0%;                 /* Empieza en 0 para animarse */
+    transition: width 1.5s cubic-bezier(0.25, 0.8, 0.25, 1); /* Animación suave de llenado */
+    box-shadow: 0 2px 5px rgba(0, 242, 254, 0.3); /* Resplandor */
+}
+
+/* Texto del porcentaje debajo de la barra */
+.progress-text {
+    font-size: 0.85rem;
+    color: #666;
+    font-weight: 600;
+    display: block;
+    text-align: right; /* Alinear a la derecha */
+}

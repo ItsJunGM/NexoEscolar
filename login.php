@@ -2,12 +2,17 @@
 // --- INICIO DE LÓGICA DE LOGIN ---
 
 // 1. Iniciar la sesión
-// Esto debe ir ANTES de cualquier salida HTML
 session_start();
 
-// 2. Si el usuario YA está logueado, redirigir al dashboard
+// 2. Si el usuario YA está logueado, redirigir según su rol
 if (isset($_SESSION['id_usuario'])) {
-    header("Location: dashboard.php");
+    if ($_SESSION['rol'] == 'tutor') {
+        header("Location: dashboard_tutor.php");
+    } elseif ($_SESSION['rol'] == 'admin') {
+        header("Location: admin_tutores.php");
+    } else {
+        header("Location: dashboard.php");
+    }
     exit;
 }
 
@@ -23,7 +28,7 @@ if (isset($_GET['registro'])) {
     if ($_GET['registro'] === 'exitoso_estudiante') {
         $success_message = '¡Registro de estudiante exitoso! Ya puedes iniciar sesión.';
     } elseif ($_GET['registro'] === 'exitoso_tutor') {
-        $success_message = '¡Solicitud de tutor enviada! Inicia sesión para ver tu perfil.';
+        $success_message = '¡Solicitud de tutor enviada! Espera a ser aprobado por un administrador.';
     }
 }
 
@@ -39,45 +44,61 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $password = $_POST['password'];
 
         try {
-            // 8. Preparar la consulta
+            // 8. Preparar la consulta para buscar al usuario
             $stmt = $pdo->prepare("SELECT * FROM Usuarios WHERE correo = ?");
-
-            // 9. Ejecutar la consulta
             $stmt->execute([$correo]);
-
-            // 10. Obtener el resultado
             $usuario = $stmt->fetch();
 
             // 11. Verificar al usuario y la contraseña
             if ($usuario && password_verify($password, $usuario['password_hash'])) {
 
-                // ¡Contraseña correcta!
+                // --- NUEVA SEGURIDAD: FILTRO DE APROBACIÓN PARA TUTORES ---
+                $acceso_permitido = true; // Asumimos que sí, salvo que se demuestre lo contrario
 
-                // 12. Regenerar el ID de sesión por seguridad
-                // 12. Regenerar el ID de sesión por seguridad
-                session_regenerate_id(true);
+                if ($usuario['rol'] === 'tutor') {
+                    // Consultamos el estado en la tabla Perfil_Tutor
+                    $stmtTutor = $pdo->prepare("SELECT status_aprobacion FROM Perfil_Tutor WHERE id_tutor = ?");
+                    $stmtTutor->execute([$usuario['id_usuario']]);
+                    $perfil = $stmtTutor->fetch();
 
-                // 13. Guardar datos clave del usuario en la sesión
-                $_SESSION['id_usuario'] = $usuario['id_usuario'];
-                $_SESSION['nombre'] = $usuario['nombre'];
-                $_SESSION['rol'] = $usuario['rol'];
-                $_SESSION['avatar_path'] = $usuario['avatar_path'];
-
-                // 14. ¡NUEVA LÓGICA DE REDIRECCIÓN POR ROL!
-                switch ($usuario['rol']) {
-                    case 'admin':
-                        header("Location: admin_tutores.php");
-                        break;
-                    case 'tutor':
-                        // (Por ahora, los tutores van al dashboard de estudiantes)
-                        header("Location: dashboard_tutor.php");
-                        break;
-                    case 'estudiante':
-                    default:
-                        header("Location: dashboard.php");
-                        break;
+                    if ($perfil) {
+                        if ($perfil['status_aprobacion'] === 'pendiente') {
+                            $error_message = '🔒 Tu cuenta está en revisión. Un administrador debe aprobar tu solicitud antes de que puedas acceder.';
+                            $acceso_permitido = false; // ¡Bloqueado!
+                        } elseif ($perfil['status_aprobacion'] === 'rechazado') {
+                            $error_message = '❌ Tu solicitud de registro como tutor ha sido rechazada.';
+                            $acceso_permitido = false; // ¡Bloqueado!
+                        }
+                    }
                 }
-                exit; // Detener el script
+
+                // Solo si pasó el filtro, iniciamos la sesión real
+                if ($acceso_permitido) {
+                    // 12. Regenerar ID de sesión
+                    session_regenerate_id(true);
+
+                    // 13. Guardar datos en sesión
+                    $_SESSION['id_usuario'] = $usuario['id_usuario'];
+                    $_SESSION['nombre'] = $usuario['nombre'];
+                    $_SESSION['rol'] = $usuario['rol'];
+                    $_SESSION['avatar_path'] = $usuario['avatar_path'];
+
+                    // 14. Redirección inteligente por rol
+                    switch ($usuario['rol']) {
+                        case 'admin':
+                            header("Location: admin_tutores.php");
+                            break;
+                        case 'tutor':
+                            header("Location: dashboard_tutor.php");
+                            break;
+                        case 'estudiante':
+                        default:
+                            header("Location: dashboard.php");
+                            break;
+                    }
+                    exit; 
+                }
+                // Si no tiene acceso permitido, el código sigue y muestra el $error_message abajo
 
             } else {
                 // Usuario no encontrado o contraseña incorrecta
@@ -85,13 +106,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             }
 
         } catch (PDOException $e) {
-            // Error en la consulta
             $error_message = 'Error al consultar la base de datos: ' . $e->getMessage();
         }
     }
 }
-
-// --- FIN DE LÓGICA DE LOGIN ---
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -113,6 +131,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             border-radius: 5px;
             margin-bottom: 15px;
             text-align: center;
+            font-size: 0.9rem;
         }
 
         .success-message {
@@ -123,6 +142,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             border-radius: 5px;
             margin-bottom: 15px;
             text-align: center;
+            font-size: 0.9rem;
         }
     </style>
 </head>
@@ -141,12 +161,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         <form class="login-form" action="login.php" method="POST">
 
             <?php
-            // Mostrar el mensaje de error aquí, si existe
             if (!empty($error_message)) {
                 echo '<div class="error-message">' . htmlspecialchars($error_message) . '</div>';
             }
-
-            // Mostrar el mensaje de éxito aquí, si existe
             if (!empty($success_message)) {
                 echo '<div class="success-message">' . htmlspecialchars($success_message) . '</div>';
             }
@@ -179,5 +196,4 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     </div>
 
 </body>
-
 </html>

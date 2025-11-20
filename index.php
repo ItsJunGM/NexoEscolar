@@ -29,7 +29,8 @@
                 <div class="hero-content">
                     <h1><span id="typed-text"></span></h1>
                     <p>Accede a miles de recursos educativos, resuelve tus dudas con profesores en vivo y únete a una comunidad de estudiantes como tú.</p>
-                    <a href="#" class="btn btn-primary">Regístrate Gratis</a>
+                    
+                    <a href="registro.php" class="btn btn-primary">Regístrate Gratis</a>
                 </div>
                 <div class="hero-image">
                     <img src="banner.jpeg" alt="Estudiantes aprendiendo en línea con tecnología avanzada">
@@ -74,7 +75,8 @@
             <div class="container">
                 <h2>¿Listo para Potenciar tu Aprendizaje?</h2>
                 <p>Crea tu cuenta gratuita y descubre una nueva forma de estudiar.</p>
-                <a href="#" class="btn btn-primary">Comienza Ahora</a>
+                
+                <a href="registro.php" class="btn btn-primary">Comienza Ahora</a>
             </div>
         </section>
     </main>
